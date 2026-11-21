@@ -20,6 +20,10 @@ as the source of expected behavior.
 The implementation must supply the named npm scripts and harness files; these are
 planned interfaces, not existing commands.
 
+**Mandatory human checkpoint**: Immediately after T035 preserves the first-generation
+implementation snapshot, automation MUST stop. T036-T040 MUST NOT execute without
+explicit human authorization.
+
 ```powershell
 npm test
 node validation\harness\run.js

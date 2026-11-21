@@ -154,6 +154,8 @@ skip the registry audit and report it unavailable unless disclosure is permitted
 2. Preserve the first AI-generated production implementation, including its dependency
    manifest and lock, in an identifiable immutable snapshot before any harness-driven
    repairs. Record its reference and content hash; do not capture secrets or live data.
+   Immediately after T035, automation MUST stop for a mandatory human checkpoint;
+   T036-T040 MUST NOT execute without explicit human authorization.
 3. Run the initial harness and checks against that snapshot. Preserve actual commands,
    environment/tool versions, exit codes, test counts, output, failure feedback, and
    explicit unavailable checks; do not manufacture or overwrite results.
