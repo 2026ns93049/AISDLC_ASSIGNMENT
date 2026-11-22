@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "eslint-plugin-security": "^4.2.1"
+  }
+}

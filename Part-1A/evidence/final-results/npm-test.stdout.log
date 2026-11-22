@@ -1,0 +1,37 @@
+
+> mini-inventory-tracker@1.0.0 test
+> node --test "tests/**/*.test.js"
+
+✔ concurrent changes are serialized and a rejection does not poison the queue (276.0312ms)
+✔ read overlapping an uncommitted mutation observes a complete serial state (45.0389ms)
+✔ media, syntax and input validation precede inaccessible storage (122.3746ms)
+✔ low-stock API returns exact products in list order (240.1623ms)
+✔ register, retrieve, list and reject duplicate products (242.9539ms)
+✔ stock adjustment API returns results and specified errors (226.819ms)
+✔ temporary creation and write failures preserve bytes and absence (227.2389ms)
+✔ uncertain replacement errors reload and validate observable state (107.0396ms)
+✔ unreadable inventory reports storage error after uncertainty (31.3361ms)
+✔ Windows target: absent and existing replacements survive normal process restart (682.2743ms)
+✔ Windows target: pre-replacement failures preserve existing bytes and absence (60.2738ms)
+✔ Windows target: uncertain outcomes are errors followed by validated rereads (45.9082ms)
+✔ Windows target: coordinated mutations do not lose acknowledged changes (55.6997ms)
+✔ ordinary acknowledged changes survive normal process restart (974.6671ms)
+✔ malformed and schema-invalid existing files are not reset (369.3103ms)
+✔ an unreadable inventory path is a storage error and is not reset (174.7785ms)
+✔ low stock includes equality and zero, excludes higher stock and preserves ID order (139.7052ms)
+✔ first use, existing inventory, schema validation and known missing (166.0322ms)
+✔ pre-replacement failures preserve existing bytes or absence (14.8471ms)
+✔ exclusive namespace, uncertain replacement, and reread validation (36.4897ms)
+✔ unreadable inventory does not become empty inventory (1.734ms)
+✔ registration is case-sensitive and rejected duplicates preserve bytes (80.0056ms)
+✔ stock bounds and rejected operations leave persisted bytes unchanged (139.7825ms)
+✔ identifier and scalar name constraints (1.6417ms)
+✔ numeric and object boundaries (0.6767ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1766.3952

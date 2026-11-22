@@ -1,0 +1,12 @@
+✔ Windows target: absent and existing replacements survive normal process restart (446.342ms)
+✔ Windows target: pre-replacement failures preserve existing bytes and absence (54.8843ms)
+✔ Windows target: uncertain outcomes are errors followed by validated rereads (42.3978ms)
+✔ Windows target: coordinated mutations do not lose acknowledged changes (51.251ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 765.473

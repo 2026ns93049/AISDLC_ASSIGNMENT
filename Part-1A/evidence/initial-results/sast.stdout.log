@@ -1,0 +1,10 @@
+
+D:\AISDLC_ASSIGNMENT\Part-1A\src\app.js
+  34:31  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+
+D:\AISDLC_ASSIGNMENT\Part-1A\src\routes.js
+   9:8   warning  Unsafe Regular Expression            security/detect-unsafe-regex
+  37:22  warning  Function Call Object Injection Sink  security/detect-object-injection
+
+✖ 3 problems (0 errors, 3 warnings)
+

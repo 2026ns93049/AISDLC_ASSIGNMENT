@@ -118,6 +118,10 @@ be committed. The tree describes future artifacts only; none are created by this
    treated as empty.
    Write the entire candidate JSON to a unique temporary file in the same directory using
    exclusive creation; close the write, then replace the target by same-directory rename.
+   For a live inventory basename, reserve `.<basename>.inventory-tmp-<digits>.tmp` in
+   that directory exclusively for its inventory temporary files, where `<digits>` is a
+   nonempty sequence of ASCII decimal digits. Each temporary filename remains unique;
+   unrelated files and operations MUST NOT use this inventory-specific namespace.
    Do not truncate or write the live file in place. Return success only after replacement
    succeeds. Under ordinary successful persistence, acknowledged mutations survive a
    normal restart provided no later uncertain replacement failure has compromised the file.
@@ -168,8 +172,13 @@ isolated live inventory and its associated same-directory temporary inventory fi
 including their file handles, temporary-file creation, writing and cleanup,
 replacement/rename calls involving the associated temporary source and live destination,
 and filesystem operations for reopening and validation after uncertainty. The harness
-MUST establish and verify file association; sharing the inventory directory alone is
-insufficient. It MUST NOT intercept unrelated filesystem activity. The helper injects
+MUST establish and verify file association using the configured live path, its reserved
+namespace, and tracked inventory temporary files and handles; sharing the inventory
+directory alone is insufficient. Verify the namespace's exclusive inventory ownership
+with synthetic targets before freeze and against the T035 snapshot and production
+operations in T036. If ownership or an intended hook cannot be verified, report the
+check as unavailable and do not report PASS. It MUST NOT intercept unrelated filesystem
+activity. The helper injects
 deterministic failures before, during, and after replacement; it MUST NOT add routes or
 modify production files. The harness MUST verify its hook actually fired and
 label simulated faults as such. Application unit tests may additionally inject a

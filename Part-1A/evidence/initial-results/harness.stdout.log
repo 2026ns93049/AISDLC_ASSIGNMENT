@@ -1,0 +1,53 @@
+
+--- Independent API and persistence cases ---
+✔ FR-001-008, FR-015: registration, retrieval, stock and ordered low stock (302.6933ms)
+✔ FR-002-004, FR-007, FR-009, FR-014: boundaries and invalid requests (285.0893ms)
+✔ FR-009, FR-013-015: error contract, precedence and equivalent outcomes (212.8795ms)
+✔ preload refuses unverified namespace ownership (68.164ms)
+✔ synthetic fault hooks and unrelated-file controls (488.5708ms)
+✖ FR-010-011: qualified restart and first-use absence (262.3324ms)
+✔ FR-010-011: known-unexpected absence and invalid persisted fixtures (2421.8989ms)
+✔ FR-009, FR-012: overlapping increases, decreases and competing registrations (263.4681ms)
+✔ FR-009, FR-013: rejected writes and equivalent state comparisons (653.274ms)
+✔ FR-011: temp-create failure before replacement preserves absence (265.0644ms)
+✔ FR-011: temp-create failure before replacement preserves bytes (284.5525ms)
+✔ FR-011: temp-write failure before replacement preserves absence (267.4403ms)
+✔ FR-011: temp-write failure before replacement preserves bytes (267.9374ms)
+✔ FR-011: cleanup failure following a write failure preserves live bytes (332.9636ms)
+✔ FR-010: unreadable existing inventory is a storage error (261.5669ms)
+✔ FR-011: replacement error and after-replacement error are reported (553.8394ms)
+✔ FR-010-011: reopen and validate each post-uncertainty fixture (3090.2466ms)
+✔ FR-011: unreadable inventory after uncertainty is a storage error (331.2436ms)
+✔ FR-012: read overlapping an in-progress mutation follows a valid serial order (332.981ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9701.7923
+
+✖ failing tests:
+
+test at validation\harness\persistence.test.js:27:1
+✖ FR-010-011: qualified restart and first-use absence (262.3324ms)
+  Error: Normal restart verification requires a verified graceful-stop executable
+      at normalStopService (D:\AISDLC_ASSIGNMENT\Part-1A\validation\harness\support.js:167:23)
+      at TestContext.<anonymous> (D:\AISDLC_ASSIGNMENT\Part-1A\validation\harness\persistence.test.js:35:11)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+--- Static check ---
+
+> mini-inventory-tracker@1.0.0 lint
+> eslint src tests validation/harness
+
+Static check: passed (exit 0)
+
+--- Dependency security audit ---
+found 0 vulnerabilities
+Dependency security audit: passed (exit 0)
+
+--- Secret scan ---
+Secret scan: passed (exit 0)

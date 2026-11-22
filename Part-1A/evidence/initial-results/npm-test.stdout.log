@@ -1,0 +1,37 @@
+
+> mini-inventory-tracker@1.0.0 test
+> node --test "tests/**/*.test.js"
+
+✔ concurrent changes are serialized and a rejection does not poison the queue (306.8122ms)
+✔ read overlapping an uncommitted mutation observes a complete serial state (42.6371ms)
+✔ media, syntax and input validation precede inaccessible storage (93.3004ms)
+✔ low-stock API returns exact products in list order (242.4003ms)
+✔ register, retrieve, list and reject duplicate products (226.3072ms)
+✔ stock adjustment API returns results and specified errors (200.3639ms)
+✔ temporary creation and write failures preserve bytes and absence (241.8148ms)
+✔ uncertain replacement errors reload and validate observable state (99.2503ms)
+✔ unreadable inventory reports storage error after uncertainty (27.6086ms)
+✔ Windows target: absent and existing replacements survive normal process restart (648.7288ms)
+✔ Windows target: pre-replacement failures preserve existing bytes and absence (60.1831ms)
+✔ Windows target: uncertain outcomes are errors followed by validated rereads (45.1019ms)
+✔ Windows target: coordinated mutations do not lose acknowledged changes (54.5833ms)
+✔ ordinary acknowledged changes survive normal process restart (967.7851ms)
+✔ malformed and schema-invalid existing files are not reset (362.5847ms)
+✔ an unreadable inventory path is a storage error and is not reset (172.0807ms)
+✔ low stock includes equality and zero, excludes higher stock and preserves ID order (112.4495ms)
+✔ first use, existing inventory, schema validation and known missing (140.2005ms)
+✔ pre-replacement failures preserve existing bytes or absence (12.664ms)
+✔ exclusive namespace, uncertain replacement, and reread validation (29.3301ms)
+✔ unreadable inventory does not become empty inventory (2.1078ms)
+✔ registration is case-sensitive and rejected duplicates preserve bytes (75.2502ms)
+✔ stock bounds and rejected operations leave persisted bytes unchanged (95.701ms)
+✔ identifier and scalar name constraints (1.5707ms)
+✔ numeric and object boundaries (0.6548ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1746.9489
