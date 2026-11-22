@@ -41,15 +41,17 @@ quantity and threshold maximum 1,000,000.
 | I. Simplicity and Modularity | PASS: Four distinct responsibilities, Express as the only planned runtime dependency, and excluded features remain out of scope. |
 | II. Deterministic Behaviour | PASS by design: Identical requests, persisted inventory state, and relevant recovery/knowledge state yield identical results; that state is limited to documented current-instance file existence or successful replacement and replacement uncertainty, and changes deterministically with observed inventory and storage outcomes. IDs, ordering, and errors are deterministic without clock or randomness dependence. |
 | III. Data Integrity and Persistence | PASS by design: Bounds, queued operations, pre-replacement protection, validation after uncertainty, qualified restart durability, and the approved logical-completeness limitation are planned. Required guarantees remain subject to verification. |
-| IV. REST API Consistency | PASS by design: The approved specification defines exact statuses and response shape; [contracts/rest-api.md](./contracts/rest-api.md) requires synchronization with it. |
+| IV. REST API Consistency | PASS by design: The approved specification defines exact statuses and response shape; [contracts/rest-api.md](./contracts/rest-api.md) MUST remain consistent with it. |
 | V. Testing, Security, and Quality | PASS by design: Required test categories, input validation, safe errors, ESLint, dependency audit, and local secret scan are planned; no checks have run yet. |
 | VI. Harness Independence and AI Governance | PASS by design: Separate harness, spec-derived expectations, preserved initial and final evidence, student review, and explicit failure/limitation reporting. |
 | Governance | PASS: Specification is approved by the student; harness tools and reviewer are identified. Actual implementation, verification, and approval remain future gates. |
 
 No constitutional exception is proposed. A planned PASS is not a claim that the
-application or harness has been implemented or verified. The remaining downstream
-artifacts, including tasks and the REST contract, require synchronization before
-implementation; this plan does not change the existing execution sequence.
+application or harness has been implemented or verified. The specification, requirements
+checklist, plan, research, data model, REST contract, quickstart, and tasks have subsequently
+been updated or reviewed against constitution v4.0.0. These artifacts MUST remain synchronized
+with approved requirements; subsequent amendments require appropriate consistency review.
+This plan does not change the existing execution sequence.
 
 ## Project Structure
 
