@@ -64,6 +64,9 @@ check process readiness, and clean up only its own resolved temporary paths.
    and that subsequent inventory requests reopen the file and validate JSON syntax and
    inventory schema before serving data. Verify known-unexpected missing, unreadable,
    malformed, and schema-invalid inventory produces `STORAGE_ERROR`, not empty inventory.
+   For FR-010, also check persisted fixtures with unknown root or product properties and
+   missing required properties at either level, including after uncertainty; applicable
+   inventory requests return `500 STORAGE_ERROR` subject to documented error precedence.
    After a reported error following successful replacement, verify that a fresh lookup
    returns the new values when the inventory remains valid.
 7. Verify a missing file with no evidence of prior persisted inventory is treated as empty.
