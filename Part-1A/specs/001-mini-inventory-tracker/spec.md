@@ -260,9 +260,17 @@ replacement while checking persisted bytes and subsequent API responses.
   are in progress; the uncertainty limitation in FR-011 applies after a replacement failure.
   Concurrent access by multiple application instances to the same file is outside the
   guarantee.
+  Under ordinary successful persistence, the valid serial order MUST respect real-time
+  precedence: if one operation completes before another begins, the first MUST precede
+  the second. Overlapping operations may be placed in either order, provided all applicable
+  inventory invariants and response requirements are satisfied.
 - **FR-013**: Identical requests against identical persisted inventory state and
   identical relevant application recovery/knowledge state, as defined by FR-010 and
   FR-011, MUST yield identical response bodies and resulting state.
+  This determinism applies to identical requests evaluated against identical persisted
+  inventory and relevant recovery/knowledge state at their respective positions in the
+  serial order. Differently ordered concurrent histories are not required to produce
+  identical individual outcomes.
 - **FR-014**: All externally supplied identifiers, request bodies, and fields MUST be
   validated against this contract. Malformed JSON and storage failures MUST produce
   controlled responses without exposing internal paths or filesystem details.
