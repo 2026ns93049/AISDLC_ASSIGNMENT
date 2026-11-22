@@ -18,6 +18,12 @@ Implementation and harness tooling and directory structure remain planning decis
 
 ## Clarifications
 
+### Persisted Schema Clarification 2026-11-22
+
+- The student approved Option A: reject unknown properties in persisted inventory at
+  both the root and product-object levels. FR-010 defines the persisted schema; the
+  approved post-uncertainty limitations in FR-011 remain unchanged.
+
 ### Amendment 2026-11-22
 
 - The previous clarification requiring a complete old or new persisted state after every
@@ -218,6 +224,13 @@ replacement while checking persisted bytes and subsequent API responses.
   MUST behave as empty inventory when the application has no evidence of prior persisted
   inventory; an unreadable or malformed existing file MUST be reported as a storage error
   and MUST NOT be overwritten as empty inventory.
+  The persisted JSON root MUST be an object containing exactly one property, `products`,
+  which MUST be an array. Every persisted product MUST be an object containing exactly
+  `id`, `name`, `quantity`, and `reorderThreshold`. Missing required properties or unknown
+  additional properties at either level MUST make the persisted inventory schema-invalid.
+  Persisted product values MUST satisfy FR-002 through FR-004, and product identifiers MUST
+  be unique. For applicable inventory requests, schema-invalid persisted inventory MUST
+  produce `500 STORAGE_ERROR`, subject to the documented error precedence.
 - **FR-011**: On a persistence failure during mutation, the API MUST return `500` with
   `STORAGE_ERROR`. Before replacement begins, a failure MUST leave the existing inventory
   file byte-for-byte unchanged; if it was absent, it MUST remain absent.
