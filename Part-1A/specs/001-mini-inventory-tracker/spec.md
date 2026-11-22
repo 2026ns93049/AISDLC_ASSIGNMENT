@@ -266,11 +266,17 @@ replacement while checking persisted bytes and subsequent API responses.
   inventory invariants and response requirements are satisfied.
 - **FR-013**: Identical requests against identical persisted inventory state and
   identical relevant application recovery/knowledge state, as defined by FR-010 and
-  FR-011, MUST yield identical response bodies and resulting state.
+  FR-011, with equivalent relevant observed filesystem outcomes and effects, MUST yield
+  identical response bodies and resulting state.
   This determinism applies to identical requests evaluated against identical persisted
   inventory and relevant recovery/knowledge state at their respective positions in the
   serial order. Differently ordered concurrent histories are not required to produce
   identical individual outcomes.
+  This records the owner's approved interpretation of Constitution Principle II, not
+  a constitutional amendment. Successful and failed filesystem operations are not
+  required to produce identical responses. Comparisons do not require knowledge of
+  unobservable filesystem effects. This interpretation does NOT expand the documented
+  application recovery/knowledge state defined by FR-010 and FR-011.
 - **FR-014**: All externally supplied identifiers, request bodies, and fields MUST be
   validated against this contract. Malformed JSON and storage failures MUST produce
   controlled responses without exposing internal paths or filesystem details.
