@@ -13,15 +13,20 @@ The approved [specification](./spec.md) controls all public behavior.
 
 ## Inventory
 
-One inventory contains zero or more products. The planned local JSON representation is
-an object with a `products` array of product objects; IDs MUST be unique. This is a
-storage representation, not an additional API contract. Persisted contents are validated
-on read; unreadable, malformed, or schema-invalid files produce `STORAGE_ERROR`, never
-silently replaced with empty inventory. A missing file represents empty inventory when
-there is no evidence of prior persisted inventory. In the current instance, a file known
-to have existed or been successfully replaced is unexpectedly missing if absent and
-produces `STORAGE_ERROR`. After restart, a fresh process without persistent evidence cannot
-distinguish first use from unexpected deletion; both are treated as empty.
+One inventory contains zero or more products. Under FR-010, the persisted JSON root MUST
+be an object containing exactly one property, `products`, which MUST be an array. Every
+persisted product MUST be an object containing exactly `id`, `name`, `quantity`, and
+`reorderThreshold`, subject to the Product constraints above; IDs MUST be unique.
+Missing required properties or unknown additional properties at either level MUST make
+the inventory schema-invalid. This is a storage representation, not an additional API contract.
+Persisted contents are validated on read; unreadable, malformed, or schema-invalid files
+produce `500 STORAGE_ERROR` for applicable inventory requests, subject to documented error
+precedence, and are never silently replaced with empty inventory. A missing file represents
+empty inventory when there is no evidence of prior persisted inventory. In the current
+instance, a file known to have existed or been successfully replaced is unexpectedly
+missing if absent and produces `STORAGE_ERROR`. After restart, a fresh process without
+persistent evidence cannot distinguish first use from unexpected deletion; both are treated
+as empty.
 
 ## State transitions and derived view
 
