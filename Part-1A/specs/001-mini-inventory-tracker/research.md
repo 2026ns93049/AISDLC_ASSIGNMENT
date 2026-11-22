@@ -15,13 +15,37 @@ preferred approach; a larger framework adds unnecessary dependencies.
 ## Persistence and concurrency
 
 **Decision**: Queue all state-dependent requests in one instance and commit a complete
-candidate via a same-directory temporary file and replacement rename.
+candidate via a same-directory temporary file and replacement rename, without writing the
+live file in place. This strategy is not proof of universal atomic replacement.
 
-**Rationale**: The queue prevents lost updates; never writing the live file in place
-avoids exposing a partially written candidate. Re-reading the live file after a failure
-avoids presenting stale in-memory state when the complete candidate may have committed.
-Use supported local filesystems only after verification; Node's filesystem API alone
-does not establish an atomicity guarantee for every platform or filesystem.
+**Rationale**: The queue coordinates operations to prevent concurrent requests from losing
+acknowledged updates or violating inventory invariants; reads do not expose partial updates
+while mutations are in progress. Invalid or rejected operations leave inventory file
+existence and bytes unchanged. A failure before replacement begins leaves existing bytes
+unchanged, or leaves an absent file absent. A successful mutation is acknowledged only
+after persistence succeeds. Under ordinary successful persistence, acknowledged mutations
+survive normal restart provided no later uncertain replacement failure compromises the file.
+
+If replacement reports an error or its outcome is uncertain, return `500 STORAGE_ERROR`,
+never success. The persisted file is not guaranteed to contain the complete old or new
+state and may be invalid or partial. Before serving subsequent inventory requests, reopen
+the persisted inventory and validate JSON syntax and inventory schema. Unexpectedly missing,
+unreadable, malformed, or schema-invalid inventory produces `STORAGE_ERROR`, not empty
+inventory. Syntax and schema validation cannot establish logical completeness: a schema-valid
+but logically incomplete inventory may remain undetected and be served. Previously
+acknowledged data may not be recoverable after a later uncertain replacement failure.
+
+An absent file with no evidence of prior persisted inventory represents empty inventory.
+In the current instance, absence is unexpected if the file is known to have existed or
+been successfully replaced. After restart, a fresh process without persistent evidence
+cannot distinguish first use from unexpected deletion; both are treated as empty.
+
+Verify the approved persistence and concurrency guarantees on the initial Windows local
+filesystem used for this assignment and document platform limitations; failed or unavailable
+required checks block automated PASS. Additional filesystems require equivalent verification
+only if support is subsequently introduced. Node's filesystem API and fault injection alone
+do not prove universal atomic replacement; universal Windows NTFS atomicity is not assumed.
+Crash and power-loss recovery are not guaranteed.
 
 **Alternatives considered**: In-place writes risk partial data; an external database
 violates scope; cross-process locking adds guarantees not requested.
