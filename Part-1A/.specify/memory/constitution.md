@@ -1,19 +1,21 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 -> 2.0.0 (incompatible amendment; approved by the student on
-  2026-11-22).
-Modified principle: III. Data Integrity and Persistence.
-Human-approved reduction: After an uncertain replacement failure, the persisted file is
-  no longer guaranteed to contain a complete old or new state; it may be invalid or partial.
-  The application MUST instead report the failure and validate persisted inventory before
-  serving subsequent requests, without exposing partial or invalid data through the API.
-Rationale: Windows NTFS replacement atomicity has not been conclusively established.
-Unchanged principles: I, II, IV, V, and VI. No sections added or removed.
+Version change: 2.0.0 -> 3.0.0
+(incompatible amendment approved on 2026-11-22).
+Modified principle: II. Deterministic Behaviour.
+Impact: Identical request inputs and persisted state alone no longer require identical
+  results when the narrowly defined recovery/knowledge state differs.
+Rationale: Distinguishing an unexpected missing file from first-use absence requires
+  knowledge held by the current application instance.
+Unchanged principles: I, III, IV, V, and VI. No sections added or removed.
+Previous amendment: 2.0.0 changed Principle III's persisted-state guarantee after an
+  uncertain replacement failure; the file may be invalid or partial, and the application
+  MUST report the failure and validate inventory before serving subsequent requests.
 Downstream synchronization required and pending human review: the approved specification
   and requirements checklist, plan, research, data model, REST contract, quickstart, and
-  tasks. Reconcile failure guarantees, acceptance scenarios, independent harness checks,
-  and the filesystem verification gate before implementation; do not silently weaken
-  approved requirements or checks.
+  tasks. Reconcile determinism, failure guarantees, acceptance scenarios, independent
+  harness checks, and the filesystem verification gate before implementation; do not
+  silently weaken approved requirements or checks.
 Template impact: no templates changed or identified as requiring changes for this amendment.
 -->
 
@@ -32,9 +34,14 @@ Template impact: no templates changed or identified as requiring changes for thi
 
 ### II. Deterministic Behaviour
 
-- Identical valid inputs and persisted state MUST produce identical results, including
-  generated identifiers and resulting state. Behaviour MUST NOT depend on unrecorded
-  randomness, timestamps, or other environmental variation.
+- Identical request inputs, persisted inventory state, and relevant application
+  recovery/knowledge state MUST produce identical results, including validation decisions,
+  error responses, listing order, generated identifiers, and resulting state.
+- Relevant recovery/knowledge state MUST be limited to documented facts about whether the
+  inventory file existed or was successfully replaced within the current application
+  instance and whether a replacement outcome is uncertain. It MUST change deterministically
+  based on observed inventory and documented storage outcomes. Behaviour MUST NOT depend
+  on unrecorded randomness, timestamps, or other environmental variation.
 - Product identifiers MUST be unique among persisted products. Identifier generation and
   collision handling MUST be documented and tested.
 - Product listings MUST use a documented, stable ordering with a deterministic tie-breaker.
@@ -129,4 +136,4 @@ MINOR for new principles or materially expanded requirements, and PATCH for clar
 or non-semantic corrections. Each amendment MUST update the version and amendment date
 and retain the original ratification date.
 
-**Version**: 2.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-22
+**Version**: 3.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-22
