@@ -1,19 +1,23 @@
 <!--
 Sync Impact Report
-Version change: 2.0.0 -> 3.0.0
+Version change: 3.0.0 -> 4.0.0
 (incompatible amendment approved on 2026-11-22).
-Modified principle: II. Deterministic Behaviour.
-Impact: Identical request inputs and persisted state alone no longer require identical
-  results when the narrowly defined recovery/knowledge state differs.
-Rationale: Distinguishing an unexpected missing file from first-use absence requires
-  knowledge held by the current application instance.
-Unchanged principles: I, III, IV, V, and VI. No sections added or removed.
-Previous amendment: 2.0.0 changed Principle III's persisted-state guarantee after an
-  uncertain replacement failure; the file may be invalid or partial, and the application
-  MUST report the failure and validate inventory before serving subsequent requests.
-Downstream synchronization required and pending human review: the approved specification
-  and requirements checklist, plan, research, data model, REST contract, quickstart, and
-  tasks. Reconcile determinism, failure guarantees, acceptance scenarios, independent
+Modified principle: III. Data Integrity and Persistence.
+Student decision: Option C, a reduced completeness guarantee, explicitly approved on
+  2026-11-22.
+Impact: After an uncertain replacement failure, a schema-valid but logically incomplete
+  file may remain undetected and be served. Syntax and schema validation cannot prove
+  logical completeness; detectable storage and validation errors remain errors. Recovery
+  of previously acknowledged data after a later uncertain replacement failure is not
+  guaranteed.
+Rationale: Logical completeness cannot be established by structural validation alone.
+Unchanged principles: I, II, IV, V, and VI. No sections added or removed.
+Previous amendments: 2.0.0 allowed the persisted file to be invalid or partial after an
+  uncertain replacement failure while requiring validation before subsequent requests;
+  3.0.0 qualified determinism by narrowly defined recovery/knowledge state.
+Downstream synchronization required and pending human review: the specification and
+  requirements checklist, plan, research, data model, REST contract, quickstart, and
+  tasks. Reconcile completeness and failure guarantees, acceptance scenarios, independent
   harness checks, and the filesystem verification gate before implementation; do not
   silently weaken approved requirements or checks.
 Template impact: no templates changed or identified as requiring changes for this amendment.
@@ -50,24 +54,36 @@ Template impact: no templates changed or identified as requiring changes for thi
 
 - Stock quantities and reorder thresholds MUST be nonnegative integers. Stock reductions
   MUST NOT result in negative inventory.
-- Invalid or rejected operations MUST leave persisted inventory unchanged. If persistence
-  fails before replacement begins, the existing inventory file MUST remain byte-for-byte
-  unchanged.
+- Invalid or rejected operations MUST leave the persisted inventory file's existence and
+  bytes unchanged. If persistence fails before replacement begins, the existing inventory
+  file MUST remain byte-for-byte unchanged.
 - A persistence failure MUST be reported. If replacement reports an error or its outcome
-  is uncertain, the application MUST return HTTP 500 with `STORAGE_ERROR`.
-- Before serving subsequent requests after an uncertain replacement failure, the application
-  MUST reopen and validate persisted inventory. The application MUST serve only complete,
-  valid inventory; unexpectedly missing, unreadable, malformed, or invalid persisted
-  inventory MUST produce `STORAGE_ERROR` and MUST NOT be treated as empty inventory.
+  is uncertain, the application MUST return HTTP 500 with `STORAGE_ERROR` and MUST NOT
+  report the mutation as successful.
+- Before serving subsequent inventory requests after an uncertain replacement failure,
+  the application MUST reopen and validate persisted inventory for JSON syntax and
+  inventory schema. Unexpectedly missing, unreadable, malformed, or schema-invalid
+  persisted inventory MUST produce `STORAGE_ERROR` and MUST NOT be treated as empty
+  inventory. A missing file with no evidence of prior persisted inventory MUST be treated
+  as empty inventory.
 - After an uncertain replacement failure, the persisted file itself is NOT guaranteed to
-  contain the complete old or new state; it may be invalid or partial. This limitation MUST
-  be explicitly documented. Crash and power-loss durability are outside scope.
+  contain the complete old or new state; it may be invalid or partial. JSON syntax and
+  inventory-schema validation cannot prove logical completeness: a structurally valid but
+  logically incomplete persisted file may remain undetected and may subsequently be served.
+  These limitations MUST be explicitly documented. Crash and power-loss recovery are not
+  guaranteed.
 - Mutations MUST be serialized or otherwise coordinated so concurrent requests cannot
-  violate inventory invariants or lose successful updates. Single-instance behaviour MUST
-  remain deterministic.
-- Persisted inventory MUST be validated. Valid, successfully persisted data MUST survive a
-  normal application restart. Persistence behaviour and failure guarantees MUST be
-  documented and tested.
+  violate inventory invariants or lose successfully acknowledged updates. Single-instance
+  behaviour MUST remain deterministic.
+- Persisted inventory MUST be validated. Successful mutations MUST be acknowledged only
+  after successful persistence. Under ordinary successful persistence, successfully
+  acknowledged mutations MUST survive a normal application restart, provided no subsequent
+  uncertain replacement failure has compromised the persisted file. Recovery of previously
+  acknowledged data after a later uncertain replacement failure is not guaranteed.
+  Persistence behaviour and failure guarantees MUST be documented and tested.
+- Persistence MUST NOT require a database or an additional recovery journal. Universal
+  atomic replacement on Windows NTFS or any other filesystem MUST NOT be assumed without
+  supporting evidence.
 
 ### IV. REST API Consistency
 
@@ -136,4 +152,4 @@ MINOR for new principles or materially expanded requirements, and PATCH for clar
 or non-semantic corrections. Each amendment MUST update the version and amendment date
 and retain the original ratification date.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-22
+**Version**: 4.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-22
