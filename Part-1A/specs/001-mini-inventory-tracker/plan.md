@@ -161,9 +161,15 @@ be committed. The tree describes future artifacts only; none are created by this
 process with an isolated inventory path, and issues HTTP requests with its own
 spec-derived fixtures and expected results. It MUST NOT import production validators,
 business logic, persistence helpers, or application test assertions. A harness-owned
-preload/fault helper may intercept only filesystem calls for the isolated inventory path
-to inject deterministic failures before, during, and after replacement; it MUST NOT add
-routes or modify production files. The harness MUST verify its hook actually fired and
+preload/fault helper may intercept only filesystem operations attributable to the configured
+isolated live inventory and its associated same-directory temporary inventory files,
+including their file handles, temporary-file creation, writing and cleanup,
+replacement/rename calls involving the associated temporary source and live destination,
+and filesystem operations for reopening and validation after uncertainty. The harness
+MUST establish and verify file association; sharing the inventory directory alone is
+insufficient. It MUST NOT intercept unrelated filesystem activity. The helper injects
+deterministic failures before, during, and after replacement; it MUST NOT add routes or
+modify production files. The harness MUST verify its hook actually fired and
 label simulated faults as such. Application unit tests may additionally inject a
 persistence adapter. Harness expectations are derived from approved FRs and scenarios.
 An independent harness runner MUST execute its API/persistence cases and collect the
