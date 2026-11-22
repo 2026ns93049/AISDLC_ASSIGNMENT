@@ -6,7 +6,7 @@ description: "Implementation tasks for Part 1A Mini Inventory Tracker"
 
 **Input**: [spec.md](./spec.md), [plan.md](./plan.md), [research.md](./research.md),
 [data-model.md](./data-model.md), [REST contract](./contracts/rest-api.md), and
-[quickstart.md](./quickstart.md); constitution v1.0.0.
+[quickstart.md](./quickstart.md); constitution v4.0.0.
 **Status**: Planning only; no task below has been performed.
 **Paths**: Relative to the `Part-1A` project root. Evidence paths are future artifacts.
 **Tests**: Required by FR-016 and the constitution. Write application tests before the
@@ -27,17 +27,17 @@ batch after shared prerequisites are met; `[USn]` identifies the specification s
 **Purpose**: Establish shared validation, persistence, operation serialization, HTTP
 error handling, and independent requirements-derived checks.
 
-- [ ] T004 [P] Author `validation/harness/api.test.js` from the approved specification, with independently written fixtures and assertions for all six operations, exact responses, validation precedence, deterministic output, ordering, and low-stock boundaries; never import production modules or reuse application test assertions. (FR-001 through FR-009, FR-013 through FR-016; US1-A1 through A7, US2-A1 through A6, US3-A1 through A3)
-- [ ] T005 [P] Author `validation/harness/persistence.test.js` to start and stop the service with isolated synthetic inventory, verify readiness, restart, concurrent mutations, invalid-operation byte equality, malformed/unreadable files, and controlled storage failures; never import production modules or application test assertions. (FR-009 through FR-012, FR-014, FR-016; US4-A1 through A5)
-- [ ] T006 [P] Author `validation/harness/fault-preload.js` as a harness-owned filesystem interception helper limited to the isolated inventory path, injecting and recording pre-replacement and post-replacement failures without adding production routes or modifying production files; verify each intended hook using a synthetic test target before the harness is frozen. Do not execute the independent harness against production before T035 and human authorization; verify production interception in T036. (FR-011, FR-016; US4-A4)
+- [ ] T004 [P] Author `validation/harness/api.test.js` from the approved specification, with independently written fixtures and assertions for all six operations, exact responses, validation precedence, deterministic output for identical requests, persisted state, and relevant recovery/knowledge state, ordering, and low-stock boundaries; never import production modules or reuse application test assertions. (FR-001 through FR-009, FR-013 through FR-016; US1-A1 through A7, US2-A1 through A6, US3-A1 through A3)
+- [ ] T005 [P] Author `validation/harness/persistence.test.js` to start and stop the service with isolated synthetic inventory and verify readiness, acknowledgement only after persistence, qualified normal restart, concurrent mutations, invalid-operation file existence and byte equality, and pre-replacement failures returning `500 STORAGE_ERROR` with byte equality or continued absence. Cover failures during or after replacement returning `500 STORAGE_ERROR`, reopening and JSON syntax/schema validation after uncertainty, known-unexpected missing, malformed, unreadable and schema-invalid files, first-use absence and the fresh-process limitation. Check identical requests against identical persisted and relevant recovery/knowledge states for identical responses and resulting state. Check observable schema-valid fixtures, including logically incomplete inventory that may remain undetected and be served; do not require detecting logical incompleteness for PASS. Never import production modules or application test assertions. (FR-009 through FR-013, FR-014, FR-016; US4-A1 through A6)
+- [ ] T006 [P] Author `validation/harness/fault-preload.js` as a harness-owned filesystem interception helper limited to the isolated inventory path, injecting and recording failures before, during, and after replacement without adding production routes or modifying production files; verify each intended hook using a synthetic test target before the harness is frozen. Do not execute the independent harness against production before T035 and human authorization; verify production interception in T036. (FR-011, FR-016; US4-A4)
 - [ ] T007 After T004-T006, author `validation/harness/run.js` to run the independent cases and collect `npm run lint`, `npm audit`, and `gitleaks dir --redact .` outcomes and exit codes; skip registry audit unless dependency-metadata disclosure is permitted, mark unavailable checks explicitly, and never report them as PASS. (FR-016, FR-017)
-- [ ] T008 Freeze the independently authored harness and its specification-to-check mapping, preserving the version and recording its hash in `evidence/harness-reference.md` before its first execution against production; do not run it against production before T035 and the human authorization checkpoint. (FR-016, FR-018)
+- [ ] T008 Review the independently authored harness and its specification-to-check mapping, verify independence, and freeze them before production implementation, preserving the version and recording its hash in `evidence/harness-reference.md` before its first execution against production; do not run it against production before T035 and the human authorization checkpoint. (FR-016, FR-018)
 - [ ] T009 [P] Write `tests/unit/validation.test.js` covering the exact field constraints, Unicode whitespace and unpaired-surrogate handling, invalid types, extra/missing fields, and number boundaries; run it before implementing the validation module. (FR-002 through FR-004, FR-007, FR-014; US1-A5 through A7, US2-A4 through A6)
-- [ ] T010 [P] Write `tests/unit/persistence.test.js` for absent, valid, malformed, and unreadable inventory; exclusive temporary creation, failed writes, and complete old/new state; run it before implementing persistence. (FR-009 through FR-011; US4-A4, US4-A5)
+- [ ] T010 [P] Write `tests/unit/persistence.test.js` for first-use and known-unexpected absence, valid, malformed, schema-invalid, and unreadable inventory; exclusive temporary creation, pre-replacement byte preservation or continued absence, uncertain replacement errors, and reopening and syntax/schema validation after uncertainty; run it before implementing persistence. Do not require detection of schema-valid logical incompleteness. (FR-009 through FR-011; US4-A4 through A6)
 - [ ] T011 [P] Write `tests/api/errors.test.js` for JSON parsing, unsupported media type, exact status/code/envelope, stage precedence, and omission of filesystem details; run targeted checks before implementing HTTP error handling. (FR-014, FR-015; US4-A4, US4-A5)
 - [ ] T012 Implement `src/validation.js`: IDs are 1-64 ASCII letters, digits, hyphens, or underscores, exact and case-sensitive; names are 1-200 Unicode scalar values with at least one character outside Unicode `White_Space`, preserved exactly, rejecting unpaired surrogates; quantities and thresholds are integers 0-1,000,000 inclusive; adjustment amounts are integers 1-1,000,000 inclusive. (FR-002 through FR-004, FR-007, FR-014)
-- [ ] T013 Implement `src/persistence.js` to validate the `{ "products": [...] }` local JSON inventory; treat a missing file as empty and malformed/unreadable existing files as storage errors; write complete candidates to exclusively created same-directory temporary files and replace by rename, never writing the live file in place or claiming rollback after failure. (FR-009 through FR-011)
-- [ ] T014 Implement `src/inventory.js` shared state-access foundation: serialize reads and mutations within one instance, read the live state for each operation, preserve file existence and bytes on rejected operations, and ensure failures do not poison the queue. (FR-009 through FR-013)
+- [ ] T013 Implement `src/persistence.js` to validate the `{ "products": [...] }` local JSON inventory; treat missing inventory as empty only without evidence of prior inventory, and report known-unexpected missing, malformed, schema-invalid, or unreadable inventory as storage errors. Write complete candidates to exclusively created same-directory temporary files and replace by rename, never writing the live file in place or claiming rollback after failure; report persistence failures as `500 STORAGE_ERROR`, preserve existing bytes or absence before replacement, and reopen and validate syntax/schema before subsequent inventory requests after uncertainty. Never report replacement errors or uncertainty as success; acknowledge success only after persistence. Do not claim detection of schema-valid logical incompleteness. (FR-009 through FR-011)
+- [ ] T014 Implement `src/inventory.js` shared state-access foundation: serialize reads and mutations within one instance, read the live state for each operation, preserve file existence and bytes on rejected operations, and ensure failures do not poison the queue. Maintain deterministic recovery/knowledge state limited to documented current-instance file existence or successful replacement and uncertainty; prevent concurrent requests from losing acknowledged updates or violating inventory invariants. (FR-009 through FR-013)
 - [ ] T015 Implement `src/app.js` and `src/server.js` with Express setup, isolated configurable inventory path, approved media-type/parsing/validation order, centralized deterministic client-safe JSON errors, and no undocumented request-size rejection or extra endpoint. (FR-013 through FR-015)
 
 ## Phase 3: User Story 1 - Register and Find Products (P1)
@@ -66,16 +66,16 @@ boundary, and rejected adjustments.
 
 ## Phase 5: User Story 4 - Preserve Inventory Through Failures and Restarts (P1)
 
-**Goal**: Preserve complete inventory and serialize overlapping operations in one instance.
+**Goal**: Preserve approved persistence guarantees and serialize overlapping operations in one instance.
 **Independent test**: Use an isolated file and product fixture to verify restart,
-concurrency, rejected mutations, and failures before and after the replacement point.
+concurrency, rejected mutations, and failures before, during, and after replacement.
 
-- [ ] T026 [P] [US4] Write `tests/persistence/restart.test.js` for successful registration and stock changes across normal restart, missing file as empty, and malformed/unreadable existing file as an error without reset. (FR-010, FR-011; US4-A1, A4)
-- [ ] T027 [P] [US4] Write `tests/api/concurrency.test.js` for overlapping +2/+3 increments from 5, competing -4 reductions from 5, complete reads, failed-operation queue recovery, and unchanged invalid mutations. (FR-009, FR-012; US4-A2, A3, A5)
-- [ ] T028 [P] [US4] Write `tests/persistence/failure.test.js` for failed temporary writes, failure before replacement, simulated failure after replacement, complete old/new states, absent initial file, storage-safe errors, and fresh lookup after recovery. (FR-009 through FR-011, FR-014; US4-A4, A5)
-- [ ] T029 [US4] Verify `src/inventory.js` and `src/persistence.js` satisfy T026-T028: one-instance serial order, no lost successful update or partial read, safe temp cleanup, live-state reload after uncertain failure, and no in-place fallback. (FR-009 through FR-012; US4-A1 through A5)
-- [ ] T030 [US4] Create `tests/persistence/replacement.test.js`, then execute it to verify same-directory replacement of both absent and existing targets on the actual Windows local filesystem using documented filesystem guarantees; record target, evidence, and limitations in `evidence/filesystem-verification.md`. Fault injection or stress tests alone do not prove atomicity; unsupported or unverified behavior blocks acceptance. (FR-010 through FR-012; US4-A4)
-- [ ] T031 [US4] Run `tests/persistence/restart.test.js`, `tests/persistence/failure.test.js`, and `tests/api/concurrency.test.js` against isolated paths; verify US4 without invoking the independent harness. (FR-016; US4-A1 through A5)
+- [ ] T026 [P] [US4] Write `tests/persistence/restart.test.js` for successful registration and stock changes across normal restart under ordinary successful persistence without later compromising uncertainty; first-use absence and fresh-process absence without prior evidence as empty; and malformed, schema-invalid, or unreadable existing files as errors without reset. (FR-010, FR-011; US4-A1, A4, A6)
+- [ ] T027 [P] [US4] Write `tests/api/concurrency.test.js` for overlapping +2/+3 increments from 5, competing -4 reductions from 5, no partial reads during mutations, failed-operation queue recovery, and unchanged invalid mutations; verify serial outcomes and no lost acknowledged updates under ordinary successful persistence. (FR-009, FR-012; US4-A2, A3, A5)
+- [ ] T028 [P] [US4] Write `tests/persistence/failure.test.js` for failed temporary writes and pre-replacement failures returning `500 STORAGE_ERROR` and preserving bytes or absence; replacement errors or uncertainty returning `500 STORAGE_ERROR`; reopening and syntax/schema validation; known-unexpected missing, unreadable, malformed, and schema-invalid inventory; and observable schema-valid state after recovery, including new values after a reported error following successful replacement. Schema-valid logically incomplete inventory may remain undetected and served; do not require its detection for PASS. (FR-009 through FR-011, FR-014; US4-A4, A5)
+- [ ] T029 [US4] Verify `src/inventory.js` and `src/persistence.js` satisfy T026-T028: one-instance serialization, no lost acknowledged updates or partial reads during mutations, acknowledgement only after persistence, safe temp cleanup, live-state reload and syntax/schema validation after uncertain failure, and no in-place fallback. Preserve the approved post-uncertainty completeness and durability limitations. (FR-009 through FR-012; US4-A1 through A6)
+- [ ] T030 [US4] Create `tests/persistence/replacement.test.js`, then execute applicable checks for the approved persistence and concurrency guarantees on the initial Windows local filesystem, including absent and existing targets, pre-replacement preservation, acknowledgement and qualified restart, uncertain-outcome handling and validation, and coordinated mutations; record target, platform evidence, results, and limitations in `evidence/filesystem-verification.md`. Do not assume universal Windows NTFS atomicity; fault injection or stress tests alone do not prove atomicity. Unconditional complete-old-or-new-file atomicity is not required. Failed or unavailable checks required for the declared supported target block automated PASS. Additional filesystems require equivalent verification only if support is subsequently introduced. (FR-010 through FR-012; US4-A1 through A4, A6)
+- [ ] T031 [US4] Run `tests/persistence/restart.test.js`, `tests/persistence/failure.test.js`, and `tests/api/concurrency.test.js` against isolated paths; verify US4 without invoking the independent harness. (FR-016; US4-A1 through A6)
 
 ## Phase 6: User Story 3 - Identify Products to Restock (P2)
 
@@ -99,10 +99,10 @@ initial harness run in T036.
 **Mandatory human checkpoint**: Immediately after T035, stop implementation automation.
 Do not execute T036-T040 without explicit human authorization to proceed.
 
-- [ ] T036 Verify the executed production files match the T035 snapshot hashes, then run `npm test` and the frozen `validation/harness/run.js` against that implementation on the actual target; verify the intended fault hooks intercept production filesystem operations, and preserve its T030 verification status, commands, tool versions, exit codes, test counts, raw results, failure feedback, and unavailable checks under `evidence/initial-results/` without overwriting them. (FR-016 through FR-018)
+- [ ] T036 Verify the executed production files match the T035 snapshot hashes, then run `npm test` and the frozen `validation/harness/run.js` against that implementation on the actual target; verify the intended fault hooks intercept production filesystem operations, and preserve T030's approved-guarantee verification status and platform limitations, commands, tool versions, exit codes, test counts, raw results, failure feedback, and unavailable checks under `evidence/initial-results/` without overwriting them. (FR-016 through FR-018)
 - [ ] T037 Analyze genuine initial results and record each failure, affected requirement, feedback, and proposed corrective action in `evidence/feedback.md`; if no failures exist, explicitly record that no repair is needed. (FR-016 through FR-018)
 - [ ] T038 Make only traceable corrective changes to the affected `src/`, `tests/`, or independently approved `validation/harness/` files; link each change to T037 in `evidence/corrections.md`, preserve prior versions and rationale, and never weaken approved requirements, tests, or harness checks to obtain PASS. For any harness correction, preserve the previous harness version and an independently documented rationale; do not change expected results merely to match observed production behavior. (FR-016 through FR-018)
-- [ ] T039 Re-run `npm test`, `validation/harness/run.js`, and applicable `tests/persistence/replacement.test.js` verification against the final implementation; preserve distinct final results, limitations, and hashes of the final production implementation and executed harness version in `evidence/final-results/`. Missing tools, blocked audits, unsupported filesystems, or failed checks MUST NOT be reported as automated PASS. (FR-010 through FR-018)
+- [ ] T039 Re-run `npm test`, `validation/harness/run.js`, and applicable T030 approved-guarantee checks in `tests/persistence/replacement.test.js` against the final implementation; preserve distinct final results, platform limitations, and hashes of the final production implementation and executed harness version in `evidence/final-results/`. Missing tools, blocked audits, or any failed or unavailable required checks, including T030 checks for the declared supported target, MUST NOT be reported as automated PASS. (FR-010 through FR-018)
 - [ ] T040 After T039, have the student review the approved specification, initial/final results, corrections, security findings, and limitations; record dated ACCEPT or REJECT and rationale in `evidence/human-review.md`. ACCEPT requires automated PASS; on failed or unavailable checks the student may REJECT, but acceptance MUST remain blocked. (FR-017, FR-018)
 
 ## Dependencies & Execution Order
@@ -111,10 +111,10 @@ Do not execute T036-T040 without explicit human authorization to proceed.
 
 1. T001 precedes application setup; T002 and T003 can run in parallel after T001.
 2. T004-T006 and T009-T011 are independently authorable after setup; T007 follows
-   T004-T006, and T008 freezes the harness and records its hash after T007 and before
-   its first execution against production. No harness execution against production is
-   allowed until T035 and explicit human authorization.
-3. T012-T015 follow their corresponding foundation tests. T013 and T014 provide the
+   T004-T006, and T008 reviews and freezes the harness and records its hash after T007
+   and before production implementation and its first execution against production.
+   No harness execution against production is allowed until T035 and explicit human authorization.
+3. T012-T015 follow T008 and their corresponding foundation tests. T013 and T014 provide the
    persistence and queue required for story implementations.
 4. US1 follows the foundation; US2 follows the foundation and US1's registration support.
    US4 follows US1 and US2 for end-to-end checks; US3 follows US1 for listing and may
@@ -156,20 +156,21 @@ required checks, and student review.
 | FR-007 | T004, T009, T012, T021-T024 | US2-A1 through A6 |
 | FR-008 | T004, T032-T034 | US3-A1 through A3 |
 | FR-009 | T005, T010, T013-T014, T016, T018, T021, T023, T027-T029 | US1-A2, A5-A7; US2-A3-A6; US4-A5 |
-| FR-010 | T005, T010, T013, T026, T029-T031 | US4-A1, A4 |
-| FR-011 | T005-T006, T010, T013, T026, T028-T031 | US4-A4, A5 |
+| FR-010 | T005, T010, T013, T026, T029-T031 | US4-A1, A4, A6 |
+| FR-011 | T005-T006, T010, T013-T014, T026, T028-T031 | US4-A4, A5, A6 |
 | FR-012 | T005, T014, T023, T027-T031 | US4-A2, A3 |
-| FR-013 | T004, T014-T015 | US1-A4; US3-A2 |
+| FR-013 | T004-T005, T014-T015 | US1-A4; US3-A2; US4-A4, A6 |
 | FR-014 | T004-T005, T009, T011-T012, T015, T019, T022, T024, T028 | US1-A5-A7; US2-A4; US4-A4, A5 |
 | FR-015 | T004, T011, T015, T017, T019, T022, T024, T033-T034 | US1-A1-A4; US2-A1-A6; US3-A1-A3 |
-| FR-016 | T001, T004-T011, T020, T025, T031-T033, T036-T039 | US1-A1-A7; US2-A1-A6; US3-A1-A3; US4-A1-A5 |
+| FR-016 | T001, T004-T011, T020, T025, T031-T033, T036-T039 | US1-A1-A7; US2-A1-A6; US3-A1-A3; US4-A1-A6 |
 | FR-017 | T001-T003, T007, T036-T040 | Quality and student review gate |
 | FR-018 | T003, T008, T035-T040 | Evidence and governance gate |
 
 ## Pending Execution Decisions and Gates
 
-- The actual Windows filesystem and its replacement guarantees must be identified and
-  verified in T030; a simulated fault alone is insufficient.
+- The initial Windows local filesystem and its applicable approved persistence and
+  concurrency guarantees must be identified and verified in T030; simulated faults alone
+  do not prove universal atomicity, which is not a required guarantee.
 - `npm audit` sends dependency metadata to the configured registry. Permission for this
   disclosure and availability of the selected tools must be determined at execution;
   otherwise record the audit or tool as unavailable and block automated PASS.
