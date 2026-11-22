@@ -1,21 +1,20 @@
 <!--
 Sync Impact Report
-Version change: unversioned scaffold -> 1.0.0 (initial adoption)
-Modified principles: none; the scaffold contained placeholders only.
-Added principles:
-- I. Simplicity and Modularity
-- II. Deterministic Behaviour
-- III. Data Integrity and Persistence
-- IV. REST API Consistency
-- V. Testing, Security, and Quality
-- VI. Harness Independence and AI Governance
-Added sections: Scope and Technical Constraints; Development and Validation Workflow;
-  populated Governance.
-Removed sections: none; placeholder headings were replaced.
-Template impact: plan, specification, and task templates remain unchanged. The task template
-  describes tests as optional; this constitution requires them and takes precedence.
-Deferred decisions: API contracts, identifier generation, listing order, validation limits,
-  harness tooling, and review/approval ownership must be specified before implementation.
+Version change: 1.0.0 -> 2.0.0 (incompatible amendment; approved by the student on
+  2026-11-22).
+Modified principle: III. Data Integrity and Persistence.
+Human-approved reduction: After an uncertain replacement failure, the persisted file is
+  no longer guaranteed to contain a complete old or new state; it may be invalid or partial.
+  The application MUST instead report the failure and validate persisted inventory before
+  serving subsequent requests, without exposing partial or invalid data through the API.
+Rationale: Windows NTFS replacement atomicity has not been conclusively established.
+Unchanged principles: I, II, IV, V, and VI. No sections added or removed.
+Downstream synchronization required and pending human review: the approved specification
+  and requirements checklist, plan, research, data model, REST contract, quickstart, and
+  tasks. Reconcile failure guarantees, acceptance scenarios, independent harness checks,
+  and the filesystem verification gate before implementation; do not silently weaken
+  approved requirements or checks.
+Template impact: no templates changed or identified as requiring changes for this amendment.
 -->
 
 # Part 1A: Mini Inventory Tracker Constitution
@@ -44,12 +43,24 @@ Deferred decisions: API contracts, identifier generation, listing order, validat
 
 - Stock quantities and reorder thresholds MUST be nonnegative integers. Stock reductions
   MUST NOT result in negative inventory.
-- Invalid operations MUST leave persisted data unchanged. A persistence failure MUST be
-  reported and MUST NOT leave a partial update visible in the persisted data.
+- Invalid or rejected operations MUST leave persisted inventory unchanged. If persistence
+  fails before replacement begins, the existing inventory file MUST remain byte-for-byte
+  unchanged.
+- A persistence failure MUST be reported. If replacement reports an error or its outcome
+  is uncertain, the application MUST return HTTP 500 with `STORAGE_ERROR`.
+- Before serving subsequent requests after an uncertain replacement failure, the application
+  MUST reopen and validate persisted inventory. The application MUST serve only complete,
+  valid inventory; unexpectedly missing, unreadable, malformed, or invalid persisted
+  inventory MUST produce `STORAGE_ERROR` and MUST NOT be treated as empty inventory.
+- After an uncertain replacement failure, the persisted file itself is NOT guaranteed to
+  contain the complete old or new state; it may be invalid or partial. This limitation MUST
+  be explicitly documented. Crash and power-loss durability are outside scope.
 - Mutations MUST be serialized or otherwise coordinated so concurrent requests cannot
-  violate inventory invariants or lose successful updates.
-- Valid, successfully persisted data MUST survive an application restart. Persistence
-  behaviour and failure guarantees MUST be documented and tested.
+  violate inventory invariants or lose successful updates. Single-instance behaviour MUST
+  remain deterministic.
+- Persisted inventory MUST be validated. Valid, successfully persisted data MUST survive a
+  normal application restart. Persistence behaviour and failure guarantees MUST be
+  documented and tested.
 
 ### IV. REST API Consistency
 
@@ -118,4 +129,4 @@ MINOR for new principles or materially expanded requirements, and PATCH for clar
 or non-semantic corrections. Each amendment MUST update the version and amendment date
 and retain the original ratification date.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-21
+**Version**: 2.0.0 | **Ratified**: 2026-11-21 | **Last Amended**: 2026-11-22
