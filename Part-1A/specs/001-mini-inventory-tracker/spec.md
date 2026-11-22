@@ -2,17 +2,29 @@
 
 **Feature Branch**: `master` (current branch; no feature branch created)
 **Created**: 2026-11-21
-**Status**: Approved
+**Status**: Approved (amended)
 **Approved by**: Student
-**Approval date**: 2026-11-21
+**Original approval date**: 2026-11-21
+**Amendment date**: 2026-11-22
 **Input**: Single-operator inventory registration, retrieval, stock adjustment,
 low-stock identification, and local persistence through a deterministic REST API.
-**Constitution**: Version 1.0.0
+**Constitution**: Version 4.0.0
 
-The clarified requirements below are approved. Implementation and harness tooling and
-directory structure remain planning decisions.
+The original clarified requirements were approved by the student. The 2026-11-22
+amendment implements the student-approved reduction of persistence and logical
+completeness guarantees after an uncertain replacement failure; it is not merely an
+editorial clarification. The amended specification is approved.
+Implementation and harness tooling and directory structure remain planning decisions.
 
 ## Clarifications
+
+### Amendment 2026-11-22
+
+- The previous clarification requiring a complete old or new persisted state after every
+  storage failure is superseded for errors during or after replacement. The persisted file
+  may instead be invalid or partial; the API MUST report the error and reject detectable
+  syntax or schema errors. A structurally valid but logically incomplete file may remain
+  undetected and be served. The other clarification decisions remain unchanged.
 
 ### Session 2026-11-21
 
@@ -107,25 +119,45 @@ An operator can rely on saved inventory even when requests overlap or storage fa
 
 **Why this priority**: Lost or partially written records undermine all inventory actions.
 
-**Independent Test**: Use a known inventory fixture, restart after successful mutations,
-submit concurrent adjustments, and induce storage failures while comparing complete states.
+**Independent Test**: Use isolated inventory fixtures, restart after successful mutations,
+submit concurrent adjustments, and induce storage failures before and during or after
+replacement while checking persisted bytes and subsequent API responses.
 
 **Acceptance Scenarios**:
 
-1. **Given** a successful registration or stock adjustment, **When** the application
-   restarts normally, **Then** the updated product is still retrievable.
+1. **Given** a registration or stock adjustment whose replacement succeeds and returns
+   success, and no subsequent uncertain replacement failure has compromised the file,
+   **When** the application restarts normally, **Then** the updated product is still
+   retrievable.
 2. **Given** quantity 5, **When** two overlapping increases of 2 and 3 both succeed,
    **Then** the final quantity is 10.
 3. **Given** quantity 5, **When** two overlapping decreases of 4 are submitted,
    **Then** at most one succeeds and the final quantity is 1 if one succeeds, or 5 if
    neither succeeds; it is never negative.
-4. **Given** a storage write fails during a mutation, **When** the API responds,
-   **Then** it returns `500` with `STORAGE_ERROR` without filesystem details and the saved
-   inventory is either the complete pre-operation or complete post-operation state, never
-   a partial state. **When** storage recovers, **Then** a lookup before retrying returns
-   the saved product or, for an uncommitted registration, the not-found response.
+4. **Given** a valid mutation and an existing inventory file, **When** a storage failure
+   is induced before replacement begins, **Then** the API returns `500` with
+   `STORAGE_ERROR` without filesystem details and the file's existence and bytes are
+   unchanged. The same failure with no existing file MUST leave it absent.
+   **Given** an error or uncertain outcome during or after replacement, **When** the API
+   responds, **Then** it returns `500` with `STORAGE_ERROR` without filesystem details;
+   the file itself is not guaranteed to contain a complete old or new state.
+   **When** storage recovers and the persisted inventory is complete and valid, **Then**
+   a lookup before retrying returns the saved product's exact values or, if absent from
+   that inventory, the documented not-found response. **When** a failure is reported
+   after a successful replacement and the new inventory remains valid, **Then** a lookup
+   returns the newly persisted values. **When** a file known in the current instance to
+   have existed or been successfully replaced is missing after an uncertain replacement
+   failure, or persisted inventory is unreadable, malformed, or schema-invalid, **Then** a
+   subsequent valid inventory request returns `500` with `STORAGE_ERROR`, not inventory
+   data or an empty inventory. A structurally valid but logically incomplete file may
+   remain undetected and be served.
 5. **Given** malformed JSON, invalid input, or an invalid business operation, **When**
-   it is submitted, **Then** the error is reported and the persisted data is unchanged.
+   it is submitted, **Then** it is rejected before any persistence write and the persisted
+   file's existence and bytes are unchanged.
+6. **Given** an absent inventory file and no evidence of prior persisted inventory,
+   **When** the application starts normally and the operator lists products, **Then**
+   it returns `200` and `[]`. The same result applies after restart if the file is absent
+   and the fresh process has no evidence of the prior inventory.
 
 ### Edge Cases
 
@@ -134,12 +166,25 @@ submit concurrent adjustments, and induce storage failures while comparing compl
 - Identifier comparison is case-sensitive; name whitespace alone is invalid.
 - Unknown fields, missing fields, wrong types, malformed JSON, and invalid path
   identifiers are rejected as specified below.
-- A missing inventory file on first use represents an empty inventory. An unreadable or
-  malformed existing file is a storage error, not an empty inventory.
-- A failed write may have committed the complete new state before the failure was
-  observed; the operator must retrieve the product after storage recovers before deciding
-  whether to retry.
-- Crash and power-loss durability are outside scope.
+- A missing inventory file represents an empty inventory when there is no evidence of
+  prior persisted inventory. An unreadable or malformed existing file is a storage error,
+  not an empty inventory.
+- During the current instance, a file known to have existed or been successfully replaced
+  is unexpectedly missing if it cannot be found, including after an uncertain replacement
+  failure. A file absent before the operation and still absent may represent the original
+  empty inventory when there is no evidence of prior persisted inventory.
+- After a process restart, without persistent evidence of prior inventory, the application
+  cannot distinguish first-use absence from an unexpected deletion; both are treated as
+  empty inventory.
+- An error during or after replacement may leave the persisted file invalid or partial.
+  After storage recovers, the operator must retrieve the product before deciding whether
+  to retry; a malformed, schema-invalid, unreadable, or unexpectedly missing file remains
+  a storage error.
+- JSON syntax and inventory-schema validation cannot prove logical completeness. After an
+  uncertain replacement failure, a structurally valid but logically incomplete inventory
+  may remain undetected and be served. Previously acknowledged data may not be recoverable.
+- Universal Windows NTFS atomic replacement is not assumed. Crash and power-loss recovery
+  are not guaranteed.
 
 ## Requirements *(mandatory)*
 
@@ -166,22 +211,45 @@ submit concurrent adjustments, and induce storage failures while comparing compl
   quantity is less than or equal to its threshold.
 - **FR-009**: Invalid requests and rejected business operations MUST leave the local
   persisted inventory's file existence and contents byte-for-byte unchanged.
-- **FR-010**: Valid successful mutations MUST persist to a local JSON file and remain
-  visible after a normal application restart. A missing file MUST behave as empty
+- **FR-010**: Valid successful mutations MUST persist to a local JSON file and MUST be
+  acknowledged only after successful persistence. Under ordinary successful persistence,
+  acknowledged mutations MUST remain visible after a normal application restart, provided
+  no subsequent uncertain replacement failure has compromised the file. A missing file
+  MUST behave as empty inventory when the application has no evidence of prior persisted
   inventory; an unreadable or malformed existing file MUST be reported as a storage error
   and MUST NOT be overwritten as empty inventory.
-- **FR-011**: On a storage failure during mutation, the API MUST report an error and
-  persisted data MUST contain either the complete old state or the complete new state,
-  never a partial update. A reported failure does not guarantee that the operation was
-  uncommitted; after storage recovers, clients MUST be able to retrieve state before
-  retrying. Crash and power-loss durability are outside scope.
+- **FR-011**: On a persistence failure during mutation, the API MUST return `500` with
+  `STORAGE_ERROR`. Before replacement begins, a failure MUST leave the existing inventory
+  file byte-for-byte unchanged; if it was absent, it MUST remain absent.
+  If replacement reports an error or its outcome is uncertain, the API MUST return `500`
+  with `STORAGE_ERROR` and MUST NOT report the mutation as successful. Before serving
+  subsequent inventory requests, the system MUST reopen and validate persisted inventory
+  for JSON syntax and inventory schema. Unexpectedly missing, unreadable, malformed, or
+  schema-invalid persisted inventory MUST produce `STORAGE_ERROR` and MUST NOT be treated
+  as empty inventory. During the current instance, absence is unexpected when the file is
+  known to have existed or been successfully replaced, including after an uncertain
+  replacement failure. When persisted inventory is readable and passes JSON syntax and
+  inventory-schema validation after storage recovers, clients MUST be able to retrieve
+  the observable persisted state before deciding whether to retry. Such validation does
+  not establish logical completeness after an uncertain replacement failure.
+  After an uncertain replacement failure, the persisted file itself is NOT guaranteed to
+  contain the complete old or new state; it may be invalid or partial. JSON syntax and
+  inventory-schema validation cannot prove logical completeness: a structurally valid but
+  logically incomplete inventory may remain undetected and be served. Previously
+  acknowledged data may not be recoverable after a later uncertain replacement failure.
+  These limitations MUST be documented. Crash and power-loss recovery are not guaranteed.
 - **FR-012**: Within one running application instance, overlapping mutations MUST have
-  an outcome equivalent to some serial ordering; each successful mutation MUST be
-  reflected in the final persisted state and all stock and identifier invariants MUST
-  hold. Reads MUST NOT expose partial updates. Concurrent access by multiple application
-  instances to the same file is outside the guarantee.
-- **FR-013**: Identical valid requests against identical persisted state MUST yield
-  identical response bodies and resulting state.
+  coordinated outcomes so concurrent requests cannot violate stock and identifier
+  invariants or lose successfully acknowledged updates. Outcomes under ordinary successful
+  persistence MUST be equivalent to some serial ordering. Each successful mutation MUST be
+  reflected in the final persisted state, provided no subsequent uncertain replacement
+  failure has compromised the file. Reads MUST NOT expose partial updates while mutations
+  are in progress; the uncertainty limitation in FR-011 applies after a replacement failure.
+  Concurrent access by multiple application instances to the same file is outside the
+  guarantee.
+- **FR-013**: Identical requests against identical persisted inventory state and
+  identical relevant application recovery/knowledge state, as defined by FR-010 and
+  FR-011, MUST yield identical response bodies and resulting state.
 - **FR-014**: All externally supplied identifiers, request bodies, and fields MUST be
   validated against this contract. Malformed JSON and storage failures MUST produce
   controlled responses without exposing internal paths or filesystem details.
@@ -189,7 +257,7 @@ submit concurrent adjustments, and induce storage failures while comparing compl
   a REST API. Equivalent errors MUST use the same status and JSON error format.
 - **FR-016**: Specification-derived unit, API contract, persistence, boundary, and
   negative-path tests and an independent requirements-derived harness MUST be required
-  for acceptance, in accordance with constitution v1.0.0. Harness tooling MUST be chosen
+  for acceptance, in accordance with constitution v4.0.0. Harness tooling MUST be chosen
   during planning before implementation.
 - **FR-017**: Static, dependency security, and secret checks and human review after an
   automated PASS MUST be required for acceptance, with remaining limitations disclosed.
@@ -228,7 +296,7 @@ All errors use exactly `{"error":{"code":"CODE","message":"description"}}`, wher
 | Duplicate identifier | 409 | `DUPLICATE_PRODUCT` |
 | Decrease exceeds available stock | 409 | `INSUFFICIENT_STOCK` |
 | Missing or unsupported mutation content type | 415 | `UNSUPPORTED_MEDIA_TYPE` |
-| Inventory cannot be read or written | 500 | `STORAGE_ERROR` |
+| Inventory cannot be read, validated, or written | 500 | `STORAGE_ERROR` |
 
 For mutation requests, media type is checked before body parsing, followed by field and
 identifier validation, inventory access, existence or duplicate checks, and business
@@ -249,10 +317,16 @@ For retrieval, identifier validation precedes inventory access and existence che
   returned product values and order match the specified contract.
 - **SC-002**: In all approved adjustment and low-stock boundary cases, balances remain
   nonnegative and membership matches `quantity <= reorderThreshold`.
-- **SC-003**: In all approved invalid-operation cases, persisted data is unchanged;
-  in all injected storage-failure cases, persisted data is a complete old or new state.
+- **SC-003**: In all approved invalid-operation cases, the persisted file's existence and
+  bytes are unchanged. In all injected failures before replacement, the API reports
+  `STORAGE_ERROR` and the file's existence and bytes are unchanged. In all injected errors
+  during or after replacement, the API reports `STORAGE_ERROR`; subsequent valid inventory
+  requests reopen and validate the inventory and return `STORAGE_ERROR` when persisted
+  inventory is unexpectedly missing, unreadable, malformed, or schema-invalid. Structurally
+  valid but logically incomplete inventory may remain undetected and be served.
 - **SC-004**: Every successful mutation in the approved restart and concurrency
-  scenarios remains reflected in the final inventory, with no lost successful updates.
+  scenarios remains reflected in the final inventory, with no lost successful updates,
+  provided no subsequent uncertain replacement failure has compromised the file.
 - **SC-005**: All approved contract, unit, persistence, boundary, negative-path, and
   independent harness checks pass, and the student reviews the results and limitations.
 
@@ -264,7 +338,9 @@ For retrieval, identifier validation precedes inventory access and existence che
 - The student is the requirements approver and final human reviewer.
 - Implementation tools, independent harness tooling, and directory structure are planning
   decisions; harness tooling MUST be identified before implementation.
-- The application has permission to use its configured local inventory location; a
-  missing file represents a new inventory, not evidence that an unreadable file is empty.
-- No frontend, authentication, user accounts, external database, supplier management,
-  billing, barcode features, product deletion, or unrelated capabilities are in scope.
+- The application has permission to use its configured local inventory location; a file
+  missing without evidence of prior persisted inventory represents a new inventory, not
+  evidence that an unreadable or unexpectedly missing file is empty.
+- No frontend, authentication, user accounts, database, additional recovery journal,
+  supplier management, billing, barcode features, product deletion, or unrelated
+  capabilities are in scope.
