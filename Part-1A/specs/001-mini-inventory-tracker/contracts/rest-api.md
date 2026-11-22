@@ -29,10 +29,32 @@ nonempty, deterministic, and client-safe.
 | 409 | `DUPLICATE_PRODUCT` | ID already exists |
 | 409 | `INSUFFICIENT_STOCK` | Decrease exceeds available stock |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | Mutation content type missing or unsupported |
-| 500 | `STORAGE_ERROR` | Inventory cannot be read or written |
+| 500 | `STORAGE_ERROR` | Inventory cannot be read, validated, or written |
 
 Mutation precedence is media type, JSON parsing, field/ID validation, inventory access,
 existence or duplicate check, then business rules. Retrieval validates the ID before
 inventory access and existence checks. Errors MUST NOT disclose internal filesystem
-details. The complete old or new state may remain after a storage error; inspect state
-after recovery before retrying.
+details, paths, stack traces, or other implementation details.
+
+Invalid or rejected mutations leave inventory file existence and bytes unchanged.
+Persistence failures before replacement begins leave existing bytes unchanged, or leave
+an absent file absent. A replacement error or uncertain outcome returns `500 STORAGE_ERROR`,
+never success. Successful mutations are acknowledged only after persistence; under ordinary
+successful persistence, acknowledged updates survive a normal restart provided no later
+uncertain replacement failure has compromised the file.
+
+After an uncertain replacement failure, the file is not guaranteed to contain the complete
+old or new state and may be invalid or partial. Before serving subsequent inventory requests,
+the application MUST reopen persisted inventory and validate JSON syntax and inventory schema.
+Unexpectedly missing, unreadable, malformed, or schema-invalid inventory produces
+`500 STORAGE_ERROR`, not empty inventory. Syntax and schema validation cannot establish
+logical completeness: schema-valid but logically incomplete inventory may remain undetected
+and be served. Previously acknowledged data may not be recoverable after a later uncertain
+replacement failure. After storage recovers, inspect the observable persisted state before
+deciding whether to retry.
+
+A missing file represents empty inventory when there is no evidence of prior persisted
+inventory. In the current instance, a file known to have existed or been successfully
+replaced is unexpectedly missing if absent. After restart, a fresh process without
+persistent evidence cannot distinguish first use from unexpected deletion; both are
+treated as empty.
