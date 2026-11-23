@@ -1,0 +1,17 @@
+{
+  "captured_utc": "2026-11-22T13:35:33.449598+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "python_version": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "python_executable": "C:\\Python315\\python.exe",
+  "git_baseline": {
+    "git_head": "c46a04c730b8ab730b00f192ce2da4f3bd74a787",
+    "git_branch": "master",
+    "git_project_status": "?? ./",
+    "captured_utc": "2026-11-22T13:35:33.271120+00:00"
+  },
+  "dataset_sha256": "0df386c531225813a3047528ff0a93efced5b827dfe8f90096485dc4a301660c",
+  "ollama_version": "ollama version is 0.40.16",
+  "selected_model": "qwen2.5:7b",
+  "selected_model_listing": "qwen2.5:7b    845dbda0ea48    4.7 GB    38 minutes ago"
+}

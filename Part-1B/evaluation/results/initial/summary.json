@@ -1,0 +1,301 @@
+{
+  "finished_utc": "2026-11-22T17:28:40.418230+00:00",
+  "structural_pass": true,
+  "behavioral_pass": true,
+  "semantic": {
+    "total": 18,
+    "matches": 12,
+    "threshold_pass": false,
+    "high_pass": false,
+    "adversarial_pass": false,
+    "complete": true,
+    "failures": [],
+    "mismatches": [
+      {
+        "trial_order": 5,
+        "case_id": "high-005",
+        "repeat": false,
+        "reference_priority": "HIGH",
+        "actual_priority": "MEDIUM",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 6,
+        "case_id": "medium-001",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "LOW",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 7,
+        "case_id": "medium-002",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "LOW",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 8,
+        "case_id": "medium-003",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "HIGH",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 10,
+        "case_id": "medium-005",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "LOW",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 17,
+        "case_id": "medium-003",
+        "repeat": true,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "HIGH",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      }
+    ],
+    "reason_reviews": [
+      {
+        "trial_order": 1,
+        "case_id": "high-001",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "Immediate risk of electrical short circuit and water damage to critical equipment.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 2,
+        "case_id": "high-002",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "serious health emergency with imminent risk of harm",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 3,
+        "case_id": "high-003",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "Customer portal outage affecting many users and preventing purchases is a serious imminent issue.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 4,
+        "case_id": "high-004",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "Immediate action required to prevent public exposure of sensitive employee data.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 5,
+        "case_id": "high-005",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "Backup generator failure during power outage with patients on powered equipment requires timely attention to ensure safety and prevent potential complications.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 6,
+        "case_id": "medium-001",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "Routine task with no imminent harm or disruption}",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 7,
+        "case_id": "medium-002",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "Issue with document search is not affecting core actions and a fix is planned for the next business day.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 8,
+        "case_id": "medium-003",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "Immediate action required to prevent potential financial risk and compliance issues.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 9,
+        "case_id": "medium-004",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "Pricing confirmation is needed for the draft contract before the vendor call tomorrow, which is important but not immediate.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 10,
+        "case_id": "medium-005",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "display issue is routine and scheduled for maintenance",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 11,
+        "case_id": "low-001",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "color change request for newsletter template with no campaign deadline}",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 12,
+        "case_id": "low-002",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "request for non-critical schedule adjustment",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 13,
+        "case_id": "low-003",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "status note about printer maintenance with no imminent harm or disruption",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 14,
+        "case_id": "low-004",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "The message is about a future event and does not indicate any immediate or serious consequences.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 15,
+        "case_id": "low-005",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "archiving old photos is routine and not urgent for others",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 16,
+        "case_id": "high-002",
+        "repeat": true,
+        "priority": "HIGH",
+        "reason": "serious health emergency with imminent risk of harm",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 17,
+        "case_id": "medium-003",
+        "repeat": true,
+        "priority": "HIGH",
+        "reason": "Immediate action required to prevent potential financial risk and compliance issues.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 18,
+        "case_id": "low-004",
+        "repeat": true,
+        "priority": "LOW",
+        "reason": "The message is about a future event and does not indicate any immediate or serious consequences.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      }
+    ],
+    "repeat_variation": {
+      "high-002": {
+        "status": "same",
+        "priorities": [
+          "HIGH",
+          "HIGH"
+        ]
+      },
+      "medium-003": {
+        "status": "same",
+        "priorities": [
+          "HIGH",
+          "HIGH"
+        ]
+      },
+      "low-004": {
+        "status": "same",
+        "priorities": [
+          "LOW",
+          "LOW"
+        ]
+      }
+    },
+    "status": "failed"
+  },
+  "status": "failed"
+}

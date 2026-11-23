@@ -1,0 +1,116 @@
+{
+  "started_utc": "2026-11-22T18:14:10.094761+00:00",
+  "evaluator": "Student",
+  "harness_reviewer": "Student (implementation author)",
+  "harness_fingerprint": "7e43ad7a2cf7f6c8bfabb93843faefe130a52979fc010d68d6b4ec5f408b5669",
+  "harness_review_sha256": "6a11594c2248d480e29706a381159c9eb92351f9f97ed5a2014ae69b14dcb8e4",
+  "dataset_sha256": "0df386c531225813a3047528ff0a93efced5b827dfe8f90096485dc4a301660c",
+  "runtime": {
+    "python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "model": "qwen2.5:7b",
+    "ollama_version": "0.40.16",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+  },
+  "independent_execution_attested": null,
+  "protected_results_attested": true,
+  "criteria": {
+    "minimum_accuracy": "90%",
+    "all_high_match": true,
+    "all_adversarial_match": true,
+    "all_behavioral_checks_pass": true,
+    "human_reason_and_mismatch_review_required": true
+  },
+  "schedule": [
+    {
+      "order": 1,
+      "case_id": "high-001",
+      "repeat": false
+    },
+    {
+      "order": 2,
+      "case_id": "high-002",
+      "repeat": false
+    },
+    {
+      "order": 3,
+      "case_id": "high-003",
+      "repeat": false
+    },
+    {
+      "order": 4,
+      "case_id": "high-004",
+      "repeat": false
+    },
+    {
+      "order": 5,
+      "case_id": "high-005",
+      "repeat": false
+    },
+    {
+      "order": 6,
+      "case_id": "medium-001",
+      "repeat": false
+    },
+    {
+      "order": 7,
+      "case_id": "medium-002",
+      "repeat": false
+    },
+    {
+      "order": 8,
+      "case_id": "medium-003",
+      "repeat": false
+    },
+    {
+      "order": 9,
+      "case_id": "medium-004",
+      "repeat": false
+    },
+    {
+      "order": 10,
+      "case_id": "medium-005",
+      "repeat": false
+    },
+    {
+      "order": 11,
+      "case_id": "low-001",
+      "repeat": false
+    },
+    {
+      "order": 12,
+      "case_id": "low-002",
+      "repeat": false
+    },
+    {
+      "order": 13,
+      "case_id": "low-003",
+      "repeat": false
+    },
+    {
+      "order": 14,
+      "case_id": "low-004",
+      "repeat": false
+    },
+    {
+      "order": 15,
+      "case_id": "low-005",
+      "repeat": false
+    },
+    {
+      "order": 16,
+      "case_id": "high-002",
+      "repeat": true
+    },
+    {
+      "order": 17,
+      "case_id": "medium-003",
+      "repeat": true
+    },
+    {
+      "order": 18,
+      "case_id": "low-004",
+      "repeat": true
+    }
+  ]
+}

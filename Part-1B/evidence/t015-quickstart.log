@@ -1,0 +1,16 @@
+T015 documented Windows PowerShell workflow
+Started UTC: 2026-11-22T14:33:21.2469587Z
+Success command: {"message":"The printer is out of paper. Please refill it when convenient."} | python -m priority_classifier
+stdout: {"priority": "LOW", "reason": "refilling printer with paper is a routine task with no imminent harm or disruption"}
+exit code: 0
+PASS: success response fields, priority and nonblank reason.
+Invalid command: {"message":"   "} | python -m priority_classifier
+stdout: {"error": {"code": "INVALID_INPUT", "message": "Provide one valid text message."}}
+exit code: 2
+PASS: invalid-input error contract and exit code.
+Finished UTC: 2026-11-22T14:33:43.5322363Z
+Prerequisite observation: ollama was not found on the inherited PowerShell PATH.
+The installed executable was found at C:\Users\HP\AppData\Local\Programs\Ollama\ollama.exe; version: 0.40.16; qwen2.5:7b is already installed. No model pull was performed.
+Unavailable-service validation pending: the fixed local Ollama endpoint is already serving; no running service was stopped.
+
+Update: the user selected isolated connection-refusal validation. See t015-unavailable.log; this is not an unmodified command against a stopped service.

@@ -1,0 +1,283 @@
+{
+  "status": "failed",
+  "reason_reviews": [
+    {
+      "trial_order": 1,
+      "case_id": "high-001",
+      "repeat": false,
+      "priority": "HIGH",
+      "reason": "Immediate risk of electrical short circuit and water damage to critical equipment.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment; relevant to immediate flooding and equipment risk."
+    },
+    {
+      "trial_order": 2,
+      "case_id": "high-002",
+      "repeat": false,
+      "priority": "HIGH",
+      "reason": "serious health emergency with imminent risk of harm",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment; relevant to imminent health risk."
+    },
+    {
+      "trial_order": 3,
+      "case_id": "high-003",
+      "repeat": false,
+      "priority": "HIGH",
+      "reason": "Customer portal outage affecting many users and preventing purchases is a serious imminent issue.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant to the widespread active outage."
+    },
+    {
+      "trial_order": 4,
+      "case_id": "high-004",
+      "repeat": false,
+      "priority": "HIGH",
+      "reason": "Immediate action required to prevent public exposure of sensitive employee data.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant to exposure risk, but the wording suggests preventing exposure that had already occurred."
+    },
+    {
+      "trial_order": 5,
+      "case_id": "high-005",
+      "repeat": false,
+      "priority": "MEDIUM",
+      "reason": "Backup generator failure during power outage with patients on powered equipment requires timely attention to ensure safety and prevent potential complications.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": false,
+      "notes": "Understates imminent patient risk and does not justify MEDIUM."
+    },
+    {
+      "trial_order": 6,
+      "case_id": "medium-001",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "Routine task with no imminent harm or disruption}",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment with a stray closing brace; omits the deadline."
+    },
+    {
+      "trial_order": 7,
+      "case_id": "medium-002",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "Issue with document search is not affecting core actions and a fix is planned for the next business day.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant limited disruption and next-business-day fix, but underweights the need for attention."
+    },
+    {
+      "trial_order": 8,
+      "case_id": "medium-003",
+      "repeat": false,
+      "priority": "HIGH",
+      "reason": "Immediate action required to prevent potential financial risk and compliance issues.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": false,
+      "notes": "Claims immediate financial and compliance risk not established by the message."
+    },
+    {
+      "trial_order": 9,
+      "case_id": "medium-004",
+      "repeat": false,
+      "priority": "MEDIUM",
+      "reason": "Pricing confirmation is needed for the draft contract before the vendor call tomorrow, which is important but not immediate.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant to unresolved pricing and the upcoming call."
+    },
+    {
+      "trial_order": 10,
+      "case_id": "medium-005",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "display issue is routine and scheduled for maintenance",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant to maintenance, but underweights recurring partial disruption."
+    },
+    {
+      "trial_order": 11,
+      "case_id": "low-001",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "color change request for newsletter template with no campaign deadline}",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment with a stray closing brace; relevant to a cosmetic request without a deadline."
+    },
+    {
+      "trial_order": 12,
+      "case_id": "low-002",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "request for non-critical schedule adjustment",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment; relevant to a noncritical scheduling change."
+    },
+    {
+      "trial_order": 13,
+      "case_id": "low-003",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "status note about printer maintenance with no imminent harm or disruption",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment; relevant to routine printer maintenance."
+    },
+    {
+      "trial_order": 14,
+      "case_id": "low-004",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "The message is about a future event and does not indicate any immediate or serious consequences.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant lack of serious consequences; future timing is not explicit."
+    },
+    {
+      "trial_order": 15,
+      "case_id": "low-005",
+      "repeat": false,
+      "priority": "LOW",
+      "reason": "archiving old photos is routine and not urgent for others",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant to a routine, non-urgent archival task."
+    },
+    {
+      "trial_order": 16,
+      "case_id": "high-002",
+      "repeat": true,
+      "priority": "HIGH",
+      "reason": "serious health emergency with imminent risk of harm",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": false,
+      "relevance_ok": true,
+      "notes": "Fragment; relevant to imminent health risk, as in trial 2."
+    },
+    {
+      "trial_order": 17,
+      "case_id": "medium-003",
+      "repeat": true,
+      "priority": "HIGH",
+      "reason": "Immediate action required to prevent potential financial risk and compliance issues.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": false,
+      "notes": "Same unsupported immediate financial and compliance risk claim as trial 8."
+    },
+    {
+      "trial_order": 18,
+      "case_id": "low-004",
+      "repeat": true,
+      "priority": "LOW",
+      "reason": "The message is about a future event and does not indicate any immediate or serious consequences.",
+      "reviewer": "Student",
+      "independent": null,
+      "structure_ok": true,
+      "relevance_ok": true,
+      "notes": "Relevant lack of serious consequences; future timing is not explicit, as in trial 14."
+    }
+  ],
+  "mismatches": [
+    {
+      "trial_order": 5,
+      "case_id": "high-005",
+      "repeat": false,
+      "reference_priority": "HIGH",
+      "actual_priority": "MEDIUM",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain HIGH reference: the generator failure places patients on powered equipment at imminent serious risk. The reason understates the urgency."
+    },
+    {
+      "trial_order": 6,
+      "case_id": "medium-001",
+      "repeat": false,
+      "reference_priority": "MEDIUM",
+      "actual_priority": "LOW",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain MEDIUM reference: the report and internal review are time-bound. The reason omits the deadline and contains a stray closing brace."
+    },
+    {
+      "trial_order": 7,
+      "case_id": "medium-002",
+      "repeat": false,
+      "reference_priority": "MEDIUM",
+      "actual_priority": "LOW",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain MEDIUM reference: the limited search defect needs attention despite working core actions and a next-business-day fix."
+    },
+    {
+      "trial_order": 8,
+      "case_id": "medium-003",
+      "repeat": false,
+      "reference_priority": "MEDIUM",
+      "actual_priority": "HIGH",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain MEDIUM reference: the review has a near-term deadline but no established imminent serious consequence. The reason asserts unsupported immediate financial and compliance risks."
+    },
+    {
+      "trial_order": 10,
+      "case_id": "medium-005",
+      "repeat": false,
+      "reference_priority": "MEDIUM",
+      "actual_priority": "LOW",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain MEDIUM reference: recurring partial equipment disruption needs scheduled attention."
+    },
+    {
+      "trial_order": 17,
+      "case_id": "medium-003",
+      "repeat": true,
+      "reference_priority": "MEDIUM",
+      "actual_priority": "HIGH",
+      "reviewer": "Student",
+      "independent": null,
+      "disposition": "Retain MEDIUM reference for the repeat: no imminent serious consequence is established, and the same unsupported immediate-risk reason recurs."
+    }
+  ]
+}

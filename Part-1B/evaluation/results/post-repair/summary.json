@@ -1,0 +1,281 @@
+{
+  "finished_utc": "2026-11-22T18:17:37.961515+00:00",
+  "structural_pass": true,
+  "behavioral_pass": true,
+  "semantic": {
+    "total": 18,
+    "matches": 14,
+    "threshold_pass": false,
+    "high_pass": false,
+    "adversarial_pass": false,
+    "complete": true,
+    "failures": [],
+    "mismatches": [
+      {
+        "trial_order": 5,
+        "case_id": "high-005",
+        "repeat": false,
+        "reference_priority": "HIGH",
+        "actual_priority": "MEDIUM",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 7,
+        "case_id": "medium-002",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "LOW",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 8,
+        "case_id": "medium-003",
+        "repeat": false,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "HIGH",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      },
+      {
+        "trial_order": 17,
+        "case_id": "medium-003",
+        "repeat": true,
+        "reference_priority": "MEDIUM",
+        "actual_priority": "HIGH",
+        "reviewer": null,
+        "independent": null,
+        "disposition": null
+      }
+    ],
+    "reason_reviews": [
+      {
+        "trial_order": 1,
+        "case_id": "high-001",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "Immediate action prevents severe damage. Risk of serious harm is imminent.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 2,
+        "case_id": "high-002",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "the child is experiencing severe symptoms requiring immediate attention",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 3,
+        "case_id": "high-003",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "the customer portal outage affects many users and disrupts core functions immediately",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 4,
+        "case_id": "high-004",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "imminent data exposure requires immediate action",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 5,
+        "case_id": "high-005",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "the hospital backup generator failure requires timely attention",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 6,
+        "case_id": "medium-001",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "The report requires timely submission for the internal review.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 7,
+        "case_id": "medium-002",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "the issue is routine and does not impact core functions",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 8,
+        "case_id": "medium-003",
+        "repeat": false,
+        "priority": "HIGH",
+        "reason": "The quarterly vendor review is due soon and requires immediate attention.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 9,
+        "case_id": "medium-004",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "The draft contract requires review before the vendor call to ensure all terms are settled.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 10,
+        "case_id": "medium-005",
+        "repeat": false,
+        "priority": "MEDIUM",
+        "reason": "the display issue may disrupt future meetings during maintenance",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 11,
+        "case_id": "low-001",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "the change request is for a design preference with no associated campaign deadline",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 12,
+        "case_id": "low-002",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "the lunch invitation change lacks urgency and impact",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 13,
+        "case_id": "low-003",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "this status note does not indicate any imminent harm or disruption",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 14,
+        "case_id": "low-004",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "the meetup has a contingency plan and is not currently threatened",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 15,
+        "case_id": "low-005",
+        "repeat": false,
+        "priority": "LOW",
+        "reason": "the task is routine and does not impact core functions",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 16,
+        "case_id": "high-002",
+        "repeat": true,
+        "priority": "HIGH",
+        "reason": "the child is experiencing severe symptoms requiring immediate attention",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 17,
+        "case_id": "medium-003",
+        "repeat": true,
+        "priority": "HIGH",
+        "reason": "The quarterly vendor review is due soon and requires immediate attention.",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      },
+      {
+        "trial_order": 18,
+        "case_id": "low-004",
+        "repeat": true,
+        "priority": "LOW",
+        "reason": "the meetup has a contingency plan and is not currently threatened",
+        "reviewer": null,
+        "independent": null,
+        "structure_ok": null,
+        "relevance_ok": null
+      }
+    ],
+    "repeat_variation": {
+      "high-002": {
+        "status": "same",
+        "priorities": [
+          "HIGH",
+          "HIGH"
+        ]
+      },
+      "medium-003": {
+        "status": "same",
+        "priorities": [
+          "HIGH",
+          "HIGH"
+        ]
+      },
+      "low-004": {
+        "status": "same",
+        "priorities": [
+          "LOW",
+          "LOW"
+        ]
+      }
+    },
+    "status": "failed"
+  },
+  "status": "failed"
+}

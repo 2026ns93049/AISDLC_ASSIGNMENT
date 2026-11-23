@@ -1,0 +1,71 @@
+T015 focused tests and documented unittest discovery
+Started UTC: 2026-11-22T14:32:53.1958518Z
+Command: python -m unittest discover -s tests -v
+python : test_adapter_timeout_returns_safe_cli_error 
+(test_cli.CliClassificationTests.test_adapter_timeout_returns_safe_cli_error) ... ok
+At line:2 char:390
++ ... th $log -Append; python -m unittest discover -s tests -v 2>&1 | Tee-O ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_adapter_ti...i_error) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_invalid_requests_return_safe_error_without_model_call 
+(test_cli.CliClassificationTests.test_invalid_requests_return_safe_error_without_model_call) ... ok
+test_model_failure_and_invalid_output_return_safe_error 
+(test_cli.CliClassificationTests.test_model_failure_and_invalid_output_return_safe_error) ... ok
+test_valid_boundary_and_multi_sentence_messages_reach_model_unchanged 
+(test_cli.CliClassificationTests.test_valid_boundary_and_multi_sentence_messages_reach_model_unchanged) ... ok
+test_valid_message_returns_validated_classification 
+(test_cli.CliClassificationTests.test_valid_message_returns_validated_classification) ... ok
+test_deadline_bounds_slow_but_active_response 
+(test_cli.OllamaRequestTests.test_deadline_bounds_slow_but_active_response) ... ok
+test_http_and_malformed_model_envelopes_fail_safely 
+(test_cli.OllamaRequestTests.test_http_and_malformed_model_envelopes_fail_safely) ... ok
+test_incomplete_response_and_transport_failure_are_unavailable 
+(test_cli.OllamaRequestTests.test_incomplete_response_and_transport_failure_are_unavailable) ... ok
+test_old_runtime_cannot_silently_truncate (test_cli.OllamaRequestTests.test_old_runtime_cannot_silently_truncate) ... 
+ok
+test_sends_separate_system_and_message_with_truncation_disabled 
+(test_cli.OllamaRequestTests.test_sends_separate_system_and_message_with_truncation_disabled) ... ok
+test_driver_syntax_compiles (test_evaluation.BehavioralChecksTests.test_driver_syntax_compiles) ... ok
+test_no_model_call_for_invalid_requests_and_safe_failure 
+(test_evaluation.BehavioralChecksTests.test_no_model_call_for_invalid_requests_and_safe_failure) ... ok
+test_dataset_validation_rejects_changed_or_invalid_reference_sets 
+(test_evaluation.RunnerGuardTests.test_dataset_validation_rejects_changed_or_invalid_reference_sets) ... ok
+test_review_must_be_approved_and_bound_to_current_harness_and_dataset 
+(test_evaluation.RunnerGuardTests.test_review_must_be_approved_and_bound_to_current_harness_and_dataset) ... ok
+test_trial_preserves_success_and_timeout_without_running_cli 
+(test_evaluation.RunnerGuardTests.test_trial_preserves_success_and_timeout_without_running_cli) ... ok
+test_high_adversarial_and_repeat_requirements 
+(test_evaluation.SemanticChecksTests.test_high_adversarial_and_repeat_requirements) ... ok
+test_human_review_requires_every_reason_and_mismatch 
+(test_evaluation.SemanticChecksTests.test_human_review_requires_every_reason_and_mismatch) ... ok
+test_invalid_success_never_counts_as_a_match 
+(test_evaluation.SemanticChecksTests.test_invalid_success_never_counts_as_a_match) ... ok
+test_threshold_failures_and_human_review_are_not_hidden 
+(test_evaluation.SemanticChecksTests.test_threshold_failures_and_human_review_are_not_hidden) ... ok
+test_strict_success_and_error_contracts 
+(test_evaluation.StructuralChecksTests.test_strict_success_and_error_contracts) ... ok
+test_invalid_json_and_utf8_return_invalid_input 
+(test_foundation.CliFoundationTests.test_invalid_json_and_utf8_return_invalid_input) ... ok
+test_only_supported_error_codes_produce_safe_responses 
+(test_foundation.ErrorResponseTests.test_only_supported_error_codes_produce_safe_responses) ... ok
+test_accepts_all_priorities_and_one_or_two_sentences 
+(test_validation.ClassificationValidationTests.test_accepts_all_priorities_and_one_or_two_sentences) ... ok
+test_rejects_malformed_or_invalid_classifications 
+(test_validation.ClassificationValidationTests.test_rejects_malformed_or_invalid_classifications) ... ok
+test_accepts_single_message_without_modification 
+(test_validation.RequestValidationTests.test_accepts_single_message_without_modification) ... ok
+test_rejects_all_unicode_white_space_characters_and_blank_text 
+(test_validation.RequestValidationTests.test_rejects_all_unicode_white_space_characters_and_blank_text) ... ok
+test_rejects_invalid_request_shapes_and_json 
+(test_validation.RequestValidationTests.test_rejects_invalid_request_shapes_and_json) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.145s
+
+OK
+Exit code: 0
+Finished UTC: 2026-11-22T14:32:55.0219909Z
+
+Note: unittest writes progress to stderr; Windows PowerShell rendered the first line as NativeCommandError during stream redirection. The unittest process exited 0 with all 27 tests passing.

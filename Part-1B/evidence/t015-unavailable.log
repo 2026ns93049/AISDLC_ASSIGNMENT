@@ -1,0 +1,8 @@
+﻿T015 isolated unavailable-service check
+Started UTC: 2026-11-22T14:36:30.6423306Z
+Method: PowerShell pipes the documented valid request to the CLI module through a Python wrapper. The wrapper directs the existing HTTPConnection to a reserved, non-listening local port; no application files or running service are changed.
+stdout: {"error": {"code": "CLASSIFICATION_UNAVAILABLE", "message": "Classification is unavailable."}}
+exit code: 1
+stderr: 
+PASS: connection refusal returns safe unavailable error with exit code 1 and empty stderr.
+Finished UTC: 2026-11-22T14:36:32.9640430Z

@@ -1,0 +1,17 @@
+Phase 4 verification transcript from the immediately preceding implementation session.
+The original run's timestamp was not recorded. This is the console summary, not a
+per-test transcript. The separately captured snapshot run is in focused-tests.log.
+
+Command:
+$env:PYTHONDONTWRITEBYTECODE = '1'; python -m unittest discover -s tests -p 'test_*.py'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output 'Frozen dataset SHA256:'; (Get-FileHash -Algorithm SHA256 'evaluation\cases.json').Hash
+
+Console output:
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.819s
+
+OK
+Frozen dataset SHA256:
+0DF386C531225813A3047528FF0A93EFCED5B827DFE8F90096485DC4A301660C
+
+Shell exit code: 0
