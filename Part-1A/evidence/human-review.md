@@ -1,6 +1,6 @@
 # T040 human review
 
-**Status: PENDING STUDENT REVIEW. No acceptance or rejection has been recorded.**
+**Final decision: REJECT. Date: 2026-11-23.**
 
 Suggested decision: **REJECT**, because automated PASS is blocked by the
 unavailable independent normal-restart check and the nonzero supplemental
@@ -18,5 +18,4 @@ Review:
 - [Frozen harness](harness-reference.md) and
   [first-generation implementation](initial-implementation.md)
 
-The student must provide the actual dated ACCEPT or REJECT and rationale.
-ACCEPT is not permitted while required checks fail or are unavailable.
+The final student decision is **REJECT**, dated 2026-11-23.
